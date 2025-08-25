@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Linktree hanzzcodee</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome untuk icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Background animasi -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Konten utama -->
+  <div class="container crt">
+    <div class="avatar animate-fade-up">
+      <img src="ha.jpg" alt="Avatar" />
+    </div>
+    <h1 class="animate-fade-up" style="animation-delay: 0.2s">@Hanzzcodee</h1>
+    <p class="animate-fade-up" style="animation-delay: 0.4s">🎮 Gamer | 💻 Dev | Pixel Vibes</p>
+
+    <div class="links">
+      <a href="https://github.com/hanzzcodee" class="animate-fade-up" style="animation-delay: 1s">
+        <i class="fab fa-github"></i> GitHub
+      </a>
+      <a href="https://www.instagram.com/hannzz2010?igsh=N2xsNnVuZnUweTgz" class="animate-fade-up" style="animation-delay: 1.2s">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+      <a href="https://www.tiktok.com/@hanzzcodee?_t=ZS-8zAtqWh61Sy&_r=1" class="animate-fade-up" style="animation-delay: 1.6s">
+        <i class="fab fa-tiktok"></i> TikTok
+      </a>
+      <a href="https://wa.me/qr/O3HBNXON46QLD1" class="animate-fade-up" style="animation-delay: 0.6s">
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+    </div>
+
+    <footer class="animate-flicker">  by Hanzzcodee</footer>
+  </div>
+
+  <audio id="click-sound" src="klik.ogg" preload="auto"></audio>
+  <!-- Musik autoplay -->
+<audio id="bg-music" src="musik.mp3" preload="auto" loop></audio>
+
+<script>
+  const bgMusic = document.getElementById("bg-music");
+
+  const tryPlay = () => {
+    bgMusic.play().catch(err => {
+      console.warn("Gagal autoplay:", err);
+    });
+    // Hapus listener setelah musik diputar
+    document.removeEventListener("click", tryPlay);
+    document.removeEventListener("touchstart", tryPlay);
+  };
+
+  // Coba langsung saat load (jika browser mengizinkan)
+  window.addEventListener("load", () => {
+    bgMusic.play().catch(() => {
+      // Kalau autoplay gagal, tunggu klik/sentuh
+      document.addEventListener("click", tryPlay);
+      document.addEventListener("touchstart", tryPlay);
+    });
+  });
+</script>
+  <script src="script.js"></script>
+</body>
+</html>
